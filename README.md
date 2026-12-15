@@ -11,6 +11,12 @@
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 [![Updated](https://img.shields.io/badge/Updated-2026--12--15-orange?style=for-the-badge)](Muse.list)
 
+**直接复制导入（类型 RULE-SET，策略选美国节点，排在最上面）：**
+
+```
+https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/main/Muse.list
+```
+
 </div>
 
 ---
