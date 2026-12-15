@@ -1,0 +1,57 @@
+# NAME: Muse
+# Muse 域名分流规则（Shadowrocket RULE-SET）
+# UPDATED: 2026-12-15
+# TOTAL: 20
+# 来源（2026-12-15 重新全网核对）：
+# 1. qq2292228620-svg/Muse.Loon.rule Muse.list（核心 4 域）+ Muse_WithAuth.list（鉴权 7 域）
+# 2. rules.aapls.com Ai.list（Meta / Muse AI 节）
+# 3. SynlenceLab/SynlenceRule AI.list（2026-12-15 版，276 条中 Muse/Meta 相关条目）
+# 4. nullgen-inc/ai-blocklist muse.domains.txt（4 条）
+# 5. Muse Chrome 扩展 host 权限（agent.meta.ai、hatch.club、hatch.ecto1.ai、hatch.meta.ai、muse.ai、production.museai.com）
+# 6. 社区逆向分析（hatch-api.meta.ai、hatch.ecto1.ai 播客 CDN、shortwave.facebook.com 听写 ASR）
+# 用法（Shadowrocket 配置 [Rule] 里，排在通用 AI / Facebook / Global 规则之前、FINAL 之前）：
+# RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/main/Muse.list,AI
+# 策略走 AI 组 / 美国节点。不要把 meta.com、facebook.com、instagram.com 整域加进来，会连坐。
+
+# --- 核心 4 域 ---
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,meta.ai
+
+# --- 扩展（产物 / 中继 / 想象）---
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,ecto1.ai
+DOMAIN-SUFFIX,ecto1usercontent.com
+DOMAIN-SUFFIX,meta-agents-apps.workers.dev
+DOMAIN,production.museai.com
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+DOMAIN,imagine.meta.com
+
+# --- 2026-12-15 新增 8 条 ---
+DOMAIN-SUFFIX,hatch.club
+DOMAIN,node.hatch.one
+DOMAIN,genai-hatch-realtime.facebook.com
+DOMAIN,meta-ai-realtime.facebook.com
+DOMAIN,shortwave.facebook.com
+DOMAIN,ar-genai.graph.meta.com
+DOMAIN-SUFFIX,ai.meta.com
+DOMAIN-SUFFIX,aidemos.meta.com
+
+# --- 以下默认注释掉 ---
+# 鉴权 7 域：登录/重登失败时再放开，会连坐 Quest / Instagram / Facebook 登录
+#DOMAIN,auth.meta.com
+#DOMAIN,accountscenter.meta.com
+#DOMAIN,meta.graph.meta.com
+#DOMAIN,ar.graph.meta.com
+#DOMAIN,graph.facebook.com
+#DOMAIN,b-graph.facebook.com
+#DOMAIN,www.facebook.com
+# Meta AI / Llama 相关（非 Muse 本体，按需放开）
+#DOMAIN-SUFFIX,llama.com
+#DOMAIN-SUFFIX,llamameta.net
+#DOMAIN-SUFFIX,atmeta.com
+# 社区出现过、作用未确认
+# DOMAIN,ep7.facebook.com
+# DOMAIN-KEYWORD,muse-spark
