@@ -13,6 +13,8 @@
 # RULE-SET,https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/main/Muse.list,AI
 # 策略走 AI 组 / 美国节点。2026-12-15 起 32 条全开（含鉴权 7 条、Meta AI/Llama 3 条、社区 2 条），Quest/Instagram 登录会跟着走美国节点，仓库主人确认接受。仍不要把 meta.com、facebook.com、instagram.com 整域加进来。
 
+# 注意：默认 32 条全开。鉴权 7 条会让 Quest/Instagram/Facebook 登录跟着走美国节点；介意的话把那几条行首加 # 关掉，详见仓库 README「需要注意的 12 条」。
+
 # --- 核心 4 域 ---
 DOMAIN-SUFFIX,muse.ai
 DOMAIN-SUFFIX,metaaivm.com

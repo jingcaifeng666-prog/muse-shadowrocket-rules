@@ -115,7 +115,7 @@ https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/ma
 **鉴权 7 条：**
 `auth.meta.com`、`accountscenter.meta.com`、`meta.graph.meta.com`、`ar.graph.meta.com`、`graph.facebook.com`、`b-graph.facebook.com`、`www.facebook.com`
 
-这 7 条以前是注释掉的，怕连坐 Quest / Instagram 登录。2026-12-15 起全开，代价是 Quest、Instagram、Facebook 登录也跟着走美国节点，好处是 Muse 登录、Token 过期重登不会再因为鉴权走错地区而失败。你要是介意连坐，把这 7 条行首加回 `#` 就行。
+这 7 条以前是注释掉的，怕连坐 Quest / Instagram 登录。2026-12-15 起全开，代价是 Quest、Instagram、Facebook 登录也跟着走美国节点，好处是 Muse 登录、Token 过期重登不会再因为鉴权走错地区而失败。你要是介意连坐，把这 7 条行首加回 `#` 就行，下面有现成的关法。
 
 **Meta AI / Llama 3 条：**
 `llama.com`、`llamameta.net`、`atmeta.com`，是 Meta AI 的，不是 Muse 本体的，一并开了。
@@ -127,6 +127,25 @@ https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/ma
 `meta.com`、`facebook.com`、`facebook.net`、`fb.com`、`fbcdn.net`、`instagram.com` 整域。网上有攻略让你全加，那是把 Instagram、Quest、Facebook 一起绑架走美国节点，Muse 稳了，日常全废了。这个仓库的每一条都是具体主机名或窄后缀，就是为了不连坐。
 
 ---
+
+## 需要注意的 12 条：默认全开，不想要可以自己关
+
+默认给你的文件是 32 条全开的。下面这 12 条是需要你知道的，关不关你自己定，关掉不影响 Muse 日常聊天，只影响登录和 Meta AI 那部分。
+
+| 这几条 | 开着会怎样 | 关掉会怎样 |
+| --- | --- | --- |
+| 鉴权 7 条：`auth.meta.com`、`accountscenter.meta.com`、`meta.graph.meta.com`、`ar.graph.meta.com`、`graph.facebook.com`、`b-graph.facebook.com`、`www.facebook.com` | Muse 登录、重登走美国节点，更稳；代价是 Quest、Instagram、Facebook 登录也跟着走美国 | 登录流量回到你原来的分流，Muse 登录或 Token 过期重登时可能失败 |
+| Meta AI / Llama 3 条：`llama.com`、`llamameta.net`、`atmeta.com` | Meta AI、Llama 相关流量走美国节点 | 这部分回到原来的分流，跟 Muse 本体无关 |
+| 社区 2 条：`ep7.facebook.com`、关键词 `muse-spark` | 作用没完全查实，先开着兜底 | 少一个兜底，日常基本没感觉 |
+
+**怎么关：** 不要直接改远程链接里的文件，你改不了。把 `Muse.list` 下载下来，在小火箭里改成本地规则，或者复制一份到你自己的配置里，然后在不想用的那几条行首加一个 `#`，比如：
+
+```
+#DOMAIN,auth.meta.com
+#DOMAIN,www.facebook.com
+```
+
+加了 `#` 的行小火箭会跳过，等于关掉。想再打开，把 `#` 去掉就行。其余 20 条是 Muse 本体的，别关，关了语音、附件、虚拟机就可能漏网。
 
 ## 常见问题
 
