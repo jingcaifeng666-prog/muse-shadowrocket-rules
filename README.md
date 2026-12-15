@@ -2,12 +2,12 @@
 
 # Muse 小火箭规则集
 
-### 只代理 muse.ai 是不够的，Muse 还有 19 条域名在外面跑
+### 只代理 muse.ai 是不够的，Muse 还有 31 条域名在外面跑
 
-**20 条域名 · 核心 4 域 + 全网复核扩展 · 零连坐**
+**32 条域名 · 核心 4 域 + 全网复核扩展 + 鉴权全开**
 
 [![Shadowrocket](https://img.shields.io/badge/Shadowrocket-RULE--SET-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/jingcaifeng666-prog/muse-shadowrocket-rules)
-[![Rules](https://img.shields.io/badge/Rules-20-blue?style=for-the-badge)](Muse.list)
+[![Rules](https://img.shields.io/badge/Rules-32-blue?style=for-the-badge)](Muse.list)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 [![Updated](https://img.shields.io/badge/Updated-2026--12--15-orange?style=for-the-badge)](Muse.list)
 
@@ -29,13 +29,13 @@ https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/ma
 
 另一个极端是把 `meta.com`、`facebook.com`、`instagram.com` 整域全拉走美国。Muse 是稳了，Instagram 和 Facebook 也跟着绕远路，这叫连坐，没必要。
 
-这个仓库的做法是把 Muse 真正用到的 20 条域名一条一条列出来，钉在美国节点上。多的不加，少的补上。
+这个仓库的做法是把整理到的 32 条域名一条一条列出来，钉在美国节点上。2026-12-15 起鉴权那 7 条也全开了，Quest、Instagram 登录跟着走美国节点，换来的是 Muse 登录、重登不再抽风。
 
 ---
 
 ## 这是什么
 
-一份 Shadowrocket（小火箭）的 `RULE-SET` 规则集，只管 Muse 的流量。20 条，核心 4 域来自专门给 Muse 做的规则仓库，剩下 16 条是 2026-12-15 全网复核时逐条核对补上的。一条链接导入，不碰 `meta.com`、`facebook.com` 整域，Instagram、Quest、Facebook 该走哪走哪。鉴权域名默认注释，登录出问题时去掉 `#` 放开就行。
+一份 Shadowrocket（小火箭）的 `RULE-SET` 规则集，只管 Muse 的流量。32 条全开，核心 4 域来自专门给 Muse 做的规则仓库，其余是 2026-12-15 全网复核逐条核对补上的，鉴权 7 条、Meta AI / Llama 3 条、社区出现过的 2 条也都在里面。一条链接导入。仍然不碰 `meta.com`、`facebook.com`、`instagram.com` 整域。
 
 适合 iPhone 用小火箭、用 Muse 又需要固定走美国节点的人，实时语音通话目前只放开美国和加拿大。账号资格、订阅、地区开通这些事规则解决不了。
 
@@ -69,7 +69,7 @@ https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/ma
 
 ---
 
-## 20 条域名，每条是干嘛的
+## 32 条域名，每条是干嘛的
 
 ### 核心 4 域：Muse 的命门
 
@@ -110,15 +110,18 @@ https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/ma
 
 ---
 
-## 默认不加的，和千万不要加的
+## 鉴权和 Meta AI 那 12 条，现在也全开了
 
-**鉴权 7 条（文件里注释保留）：**
+**鉴权 7 条：**
 `auth.meta.com`、`accountscenter.meta.com`、`meta.graph.meta.com`、`ar.graph.meta.com`、`graph.facebook.com`、`b-graph.facebook.com`、`www.facebook.com`
 
-平时不要放开——放开会把登录鉴权流量也拉过来，连坐 Quest / Instagram。**只有登录、重登、Token 过期重登失败时**，再去掉行首的 `#` 放开，登完注释回去。
+这 7 条以前是注释掉的，怕连坐 Quest / Instagram 登录。2026-12-15 起全开，代价是 Quest、Instagram、Facebook 登录也跟着走美国节点，好处是 Muse 登录、Token 过期重登不会再因为鉴权走错地区而失败。你要是介意连坐，把这 7 条行首加回 `#` 就行。
 
-**Meta AI / Llama 3 条（注释保留）：**
-`llama.com`、`llamameta.net`、`atmeta.com`——是 Meta AI 的，不是 Muse 本体的，按需放开。
+**Meta AI / Llama 3 条：**
+`llama.com`、`llamameta.net`、`atmeta.com`，是 Meta AI 的，不是 Muse 本体的，一并开了。
+
+**社区出现过的 2 条：**
+`ep7.facebook.com` 和关键词 `muse-spark`，作用没完全查实，也一并开了，先用着看。
 
 **千万不要加的：**
 `meta.com`、`facebook.com`、`facebook.net`、`fb.com`、`fbcdn.net`、`instagram.com` 整域。网上有攻略让你全加，那是把 Instagram、Quest、Facebook 一起绑架走美国节点，Muse 稳了，日常全废了。这个仓库的每一条都是具体主机名或窄后缀，就是为了不连坐。
@@ -134,7 +137,7 @@ https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/ma
 实时语音的媒体流可能还走另外的 Meta 媒体服务器，公开资料里没列全。这份规则已经把能查到的实时、听写端点都收进来了；还不行，下一步是看连接记录里 Muse 实际连了哪些域名，再补，不要凭空猜。也要确认账号本身的语音功能是开通的——规则解决不了账号资格。
 
 **Q3：登录不上 / Token 过期重登失败？**
-把文件里注释掉的 7 条鉴权域放开（去掉行首 `#`），登录完成后再注释回去。不要把 `facebook.com` 整域加上。
+鉴权 7 条已经全开了，先查顺序和节点。不要把 `facebook.com` 整域加上。
 
 **Q4：为什么不直接把 Meta 全家桶都走美国？**
 因为连坐。你的 Instagram、Quest、Facebook 不需要走美国，硬拉过去只会慢、还可能触发风控。精准分流的意义就是：该走的走，不该走的不动。
@@ -161,6 +164,7 @@ https://raw.githubusercontent.com/jingcaifeng666-prog/muse-shadowrocket-rules/ma
 | 日期 | 改动 |
 | --- | --- |
 | 2026-12-15 | 首版发布：20 条（核心 4 + 扩展 8 + 全网复核新增 8），鉴权 7 条注释保留 |
+| 2026-12-15 | 32 条全开：鉴权 7 条、Meta AI / Llama 3 条、社区 2 条全部启用 |
 
 ---
 
